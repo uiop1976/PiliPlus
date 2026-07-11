@@ -1958,6 +1958,24 @@ class HeaderControlState extends State<HeaderControl>
               SizedBox(
                 width: btnWidth,
                 height: btnHeight,
+                child: Obx(
+                  () => IconButton(
+                    tooltip: "${plPlayerController.continuePlayInBackground.value ? '关闭' : '开启'}后台播放",
+                    style: btnStyle,
+                    onPressed: plPlayerController.setContinuePlayInBackground,
+                    icon: Icon(
+                      plPlayerController.continuePlayInBackground.value
+                          ? Icons.music_note
+                          : Icons.music_off_outlined,
+                      size: 19,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(
+                width: btnWidth,
+                height: btnHeight,
                 child: IconButton(
                   tooltip: "更多设置",
                   style: btnStyle,
